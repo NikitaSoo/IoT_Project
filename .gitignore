@@ -1,12 +1,43 @@
-#This file will ignore all files in the root directory and its subdirectories, except for the .gitignore file itself.
-#This is useful for keeping the repository clean and only tracking necessary files. Also to stop git from uploading private keys
 
-#*.key and *.pem are private key files
+# Private keys and sensitive certificate bundles
 *.key
 *.pem
+*.p12
+*.pfx
 
-#Folder where you will keep passwords.
+# Secrets and credentials
 secrets/
+password
+*.password
+*.token
 
-#Usually is a file that contians environment variables :)
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Local PKI runtime data
+/ca/data/
+/ca/db/
+/ca/certs/
+/ca/config/ca.json
+/ca/config/defaults.json
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
