@@ -67,19 +67,17 @@ devices and enforce the project's revocation policy.
 |---|---|
 | IoT Hardware | ESP32 |
 | Environmental Sensor | BME280 |
-| Certificate Authority | Smallstep CA 0.30.2 |
-| Certificate Management | Smallstep CLI 0.30.2 |
+| Certificate Authority | Smallstep CA|
+| Certificate Management | Smallstep CLI|
 | Certificates | X.509 |
-| Device Key Algorithm | ECDSA P-256 |
 | Communication Protocol | MQTT |
 | Transport Security | TLS / mTLS |
 | MQTT Broker | Eclipse Mosquitto |
 | Dashboard | Grafana |
-| Database | To be finalized |
 | Containerization | Docker |
 | Deployment | Docker Compose |
 | Version Control | Git and GitHub |
-| Project Management | GitHub Projects |
+| Project Management | GitHub Projects and Discord|
 
 ## Repository Structure
 
@@ -105,16 +103,6 @@ IoT_Project/
 The docs-and-file directory is part of the planned
 repository structure.
 
-## Project Implementation Phases
-
-| Phase | Description | Status |
-|---|---|---|
-| Phase 1 | PKI and Certificate Management | Finalization |
-| Phase 2 | MQTT Broker and mTLS | Planned |
-| Phase 3 | ESP32 Secure Onboarding | Pending Hardware |
-| Phase 4 | Sensor Data Transmission | Planned |
-| Phase 5 | Database and Grafana Dashboard | Planned |
-| Phase 6 | End-to-End Security Testing | Planned |
 
 ## Phase 1 - PKI and Certificate Management
 

@@ -1,43 +1,44 @@
+#Gitignore file for project overall
 
-# Private keys and sensitive certificate bundles
+#Private keys and sensitive certificate bundles
 *.key
 *.pem
 *.p12
 *.pfx
 
-# Secrets and credentials
+#Secrets and credentials
 secrets/
 password
 *.password
 *.token
 
-# Environment variables
+#Environment variables
 .env
 .env.*
 !.env.example
 
-# Local PKI runtime data
+#Local PKI runtime data
 /ca/data/
 /ca/db/
 /ca/certs/
 /ca/config/ca.json
 /ca/config/defaults.json
 
-# Local databases
+#Local databases
 *.db
 *.sqlite
 *.sqlite3
 
-# Python
+#Python
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
 
-# Logs and temporary files
+#Logs and temporary files
 *.log
 *.tmp
 
-# Operating system files
+#Operating system files
 .DS_Store
 Thumbs.db
