@@ -1,0 +1,20 @@
+
+services:
+  step-ca:
+    image: smallstep/step-ca:0.30.2
+    container_name: step-ca
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:9000:9000"
+
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "IoT Lab CA"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "localhost"
+
+    volumes:
+      - step:/home/step
+
+volumes:
+  step:
+    name: step
