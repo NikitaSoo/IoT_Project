@@ -13,8 +13,8 @@ services:
       DOCKER_STEPCA_INIT_DNS_NAMES: "localhost"
 
     volumes:
-      - step-secure:/home/step
+      - step:/home/step
 
 volumes:
-  step-secure:
-    name: step-secure
+  step:
+    name: step
