@@ -165,3 +165,7 @@ secrets/
 password files
 CA private keys
 ```
+
+## Next step:
+
+After you managed to set up the CA setup, you can move on and test certificate revocation:
