@@ -2,6 +2,8 @@
 
 This simple guide describes the software required to work with the project.
 
+An active internet connection is required to download Docker images and OpenSSL packages.
+
 ## Required Software
 
 ### Git
@@ -82,9 +84,20 @@ All commands should return a version number without errors.
 
 ---
 
+## Clone the Repository
+
+```powershell
+git clone https://github.com/NikitaSoo/IoT_Project.git
+cd IoT_Project
+```
+
+Run the following guides from this project directory unless instructed otherwise.
+
+---
+
 ## Next Step
 
 After all requirements are installed, continue with:
 
-[CA-SETUP.md](CA-SETUP.md)
+[2_CA-SETUP.md](2_CA-SETUP.md)
 to start the Certificate Authority and create the first test certificate.
