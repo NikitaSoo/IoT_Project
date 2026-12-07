@@ -1,13 +1,16 @@
 services:
   mosquitto:
-    image: eclipse-mosquitto:2.0
+    image: eclipse-mosquitto:2.0.23
     container_name: mosquitto
     restart: "no"
 
     ports:
       - "127.0.0.1:8883:8883"
 
+    entrypoint: ["/bin/sh", "/setup/start-broker.sh"]
+
     volumes:
-      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
-      - ./certs:/mosquitto/certs:ro
-      - ./acl.conf:/mosquitto/config/acl.conf:ro
+      - ./scripts/start-broker.sh:/setup/start-broker.sh:ro
+      - ./mosquitto.conf:/setup/mosquitto.conf:ro
+      - ./acl.conf:/setup/acl.conf:ro
+      - ./certs:/setup/certs:ro

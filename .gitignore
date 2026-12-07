@@ -45,3 +45,8 @@ Thumbs.db
 
 # Local MQTT certificates
 /broker/certs/
+# Local CA test certificates
+/ca/*.crt
+
+# Local MQTT device certificates
+/broker/devices/

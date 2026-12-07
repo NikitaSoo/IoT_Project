@@ -48,6 +48,8 @@ step-ca    Up
 
 ---
 
+Wait until the step-ca container shows (healthy) in docker ps.
+
 ## Get the CA Password
 
 The CA also generates an administrative password during initialization that you can always search up in the step-ca logs:
@@ -62,7 +64,7 @@ Retrieve it with:
 docker exec step-ca cat /home/step/secrets/password
 ```
 
-Save this password in a secure location. (for testing purpose text file is also fine)
+Keep the password private and never commit it to GitHub.
 
 ---
 
@@ -75,6 +77,22 @@ docker exec step-ca step certificate fingerprint /home/step/certs/root_ca.crt
 ```
 
 Copy the fingerprint for the next step.
+
+---
+
+## Configure Step CLI Environment
+
+Use a separate local directory for the project CA configuration:
+
+```powershell
+$env:STEPPATH = Join-Path $env:LOCALAPPDATA ("IoT-step-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $env:STEPPATH
+step path
+```
+
+Keep the same PowerShell terminal open throughout guides 2-5.
+
+If you open a new terminal, set STEPPATH to the same directory again.
 
 ---
 
@@ -145,13 +163,9 @@ This should show:
 
 ---
 
-## Stop the CA
+## Keep the CA Running
 
-Stop the container:
-
-```powershell
-docker compose down
-```
+Keep the CA running for the next steps.
 
 ---
 
@@ -166,6 +180,6 @@ password files
 CA private keys
 ```
 
-## Next step:
+## Next Step
 
-After you managed to set up the CA setup, you can move on and test certificate revocation:
+[3_REVOCATION.md](3_REVOCATION.md)

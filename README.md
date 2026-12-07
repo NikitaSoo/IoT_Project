@@ -1,4 +1,3 @@
-
 # IoT PKI and Secure Device Onboarding
 
 ## Project Overview
@@ -7,28 +6,40 @@ Zero-touch sensor fleet: ESP32 sensors obtain certificates automatically from ou
 
 The project aims to demonstrate secure device onboarding, individual device identities, encrypted communication, and selective certificate revocation.
 
-The final system should prevent unauthorized devices from accessing the MQTT infrastructure and allow compromised devices to be disconnected through certificate revocation.
+## Current Status
 
-Note: The ESP32 devices are not yet available. Current development focuses on setting up and testing the Certificate Authority (step-ca), certificate management workflows, and project infrastructure. Device onboarding, MQTT integration, and hardware-based testing will be implemented after the hardware is received.
+- Certificate Authority setup completed.
+- Certificate creation and revocation tested.
+- MQTT broker with mutual TLS implemented.
+- Device access control implemented.
+- MQTT certificate revocation tested.
+- Reproducible installation scripts implemented.
+- Physical ESP32 testing and dashboard integration pending.
 
 ## Repository Structure
 
 ```text
 IoT_Project/
-├── ca/
-│   ├── docker-compose.yml
-├── broker/
-├── dashboard/
-├── docs-and-file/
-│   ├── REQUIREMENTS.md
-│   ├── CA-SETUP.md
-├── .gitignore
-└── README.md
+|-- ca/
+|   |-- docker-compose.yml
+|   |-- scripts/
+|   |-- templates/
+|-- broker/
+|   |-- docker-compose.yml
+|   |-- mosquitto.conf
+|   |-- acl.conf
+|   |-- scripts/
+|-- dashboard/
+|-- docs-and-files/
+|   |-- 1_REQUIREMENTS.md
+|   |-- 2_CA-SETUP.md
+|   |-- 3_REVOCATION.md
+|   |-- 4_MQTT-MTLS.md
+|   |-- 5_CRL-ENFORCEMENT.md
+|-- .gitattributes
+|-- .gitignore
+|-- README.md
 ```
-- `ca/` - Certificate Authority
-- `broker/` - MQTT broker configuration
-- `dashboard/` - Grafana and database integration
-- `docs-and-file/` - Additional project files and documentation.
 
 ## Project Objectives
 
@@ -53,8 +64,8 @@ IoT_Project/
 |---|---|
 | IoT Hardware | ESP32 |
 | Environmental Sensor | BME280 |
-| Certificate Authority | Smallstep CA|
-| Certificate Management | Smallstep CLI|
+| Certificate Authority | Smallstep CA |
+| Certificate Management | Smallstep CLI |
 | Certificates | X.509 |
 | Communication Protocol | MQTT |
 | Transport Security | TLS / mTLS |
@@ -63,16 +74,29 @@ IoT_Project/
 | Containerization | Docker |
 | Deployment | Docker Compose |
 | Version Control | Git and GitHub |
-| Project Management | GitHub Projects and Discord|
+| Project Management | GitHub Projects and Discord |
 
 ## Prerequisites
 
-- Git and some kind of code editor
-- Docker Engine or Docker Desktop
+- Git
+- Docker Desktop or Docker Engine
 - Docker Compose
-- Terminal environment
+- Smallstep CLI
+- Windows PowerShell
 
-Windows developers may use Docker Desktop with WSL 2.
+The current installation scripts have been tested on Windows.
+
+## Installation Guide
+
+Follow the documentation in order:
+
+1. [Requirements and Installation](docs-and-files/1_REQUIREMENTS.md)
+2. [Certificate Authority Setup](docs-and-files/2_CA-SETUP.md)
+3. [Certificate Revocation](docs-and-files/3_REVOCATION.md)
+4. [MQTT Broker and Mutual TLS](docs-and-files/4_MQTT-MTLS.md)
+5. [Certificate Revocation Enforcement](docs-and-files/5_CRL-ENFORCEMENT.md)
+
+All certificates and private keys are generated locally during installation.
 
 ## References
 
@@ -81,9 +105,3 @@ Windows developers may use Docker Desktop with WSL 2.
 - [Eclipse Mosquitto](https://mosquitto.org/)
 - [Grafana Documentation](https://grafana.com/docs/)
 - [ESP-IDF Documentation](https://docs.espressif.com/)
-
-## Continue Here:
-
-When you have read all of this information you can start with the requirements file:
-
-➡️ [Requirements and Installation](docs-and-files/REQUIREMENTS.md)
