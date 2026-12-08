@@ -113,6 +113,6 @@ The CA data is preserved in its Docker volume.
 
 ---
 
-## Documentation
+## Grafana dashboard:
 
-[Return to README](../README.md)
+[6_GRAFANA-SETUP.md](6_GRAFANA-SETUP.md)
