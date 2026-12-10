@@ -20,25 +20,61 @@ The project aims to demonstrate secure device onboarding, individual device iden
 
 ```text
 IoT_Project/
-|-- ca/
-|   |-- docker-compose.yml
-|   |-- scripts/
-|   |-- templates/
-|-- broker/
-|   |-- docker-compose.yml
-|   |-- mosquitto.conf
-|   |-- acl.conf
-|   |-- scripts/
-|-- dashboard/
-|-- docs-and-files/
-|   |-- 1_REQUIREMENTS.md
-|   |-- 2_CA-SETUP.md
-|   |-- 3_REVOCATION.md
-|   |-- 4_MQTT-MTLS.md
-|   |-- 5_CRL-ENFORCEMENT.md
-|-- .gitattributes
-|-- .gitignore
-|-- README.md
+│
+├── broker/
+│   ├── certs/
+│   │   ├── crl.der
+│   │   ├── crl.pem
+│   │   ├── intermediate_ca.crt
+│   │   ├── mosquitto.crt
+│   │   ├── mosquitto.key
+│   │   └── root_ca.crt
+│   │
+│   ├── devices/
+│   │   ├── esp32-001.crt
+│   │   ├── esp32-001.key
+│   │   ├── esp32-002.crt
+│   │   └── esp32-002.key
+│   │
+│   ├── scripts/
+│   │   ├── create-certificates.ps1
+│   │   ├── create-devices.ps1
+│   │   ├── start-broker.sh
+│   │   ├── test-mqtt.ps1
+│   │   └── update-crl.ps1
+│   │
+│   ├── acl.conf
+│   ├── docker-compose.yml
+│   └── mosquitto.conf
+│
+├── ca/
+│   ├── scripts/
+│   │   ├── configure-crl.sh
+│   │   └── enable-crl.ps1
+│   │
+│   ├── templates/
+│   │   └── leaf-crl.tpl
+│   │
+│   ├── docker-compose.yml
+│   ├── revoke-me.crt
+│   ├── revoke-me.key
+│   ├── test-device.crt
+│   └── test-device.key
+│
+├── dashboard/
+│   └── docker-compose.yml
+│
+├── docs-and-files/
+│   ├── 1_REQUIREMENTS.md
+│   ├── 2_CA-SETUP.md
+│   ├── 3_REVOCATION.md
+│   ├── 4_MQTT-MTLS.md
+│   ├── 5_CRL-ENFORCEMENT.md
+│   ├── 6_GRAFANA-SETUP.md
+│   └── grafana.png
+├── .gitattributes
+├── .gitignore
+└── README.md
 ```
 
 ## Project Objectives
